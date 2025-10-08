@@ -70,8 +70,15 @@ class User(db.Model):
 # 使用命令：flask db init, flask db migrate, flask db upgrade
 
 def allowed_file(filename):
-    return '.' in filename and \
-           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+    if not filename:
+        return False
+    
+    # 如果文件名没有扩展名，检查是否在允许的扩展名列表中
+    if '.' not in filename:
+        return filename.lower() in ALLOWED_EXTENSIONS
+    
+    # 如果有扩展名，检查扩展名是否在允许列表中
+    return filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 @app.route('/')
 def index():

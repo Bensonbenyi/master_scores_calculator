@@ -84,12 +84,13 @@
                     {% for file in uploaded_files %}
                     <div class="file-item">
                         <a href="{{ url_for('static', filename=file) }}" target="_blank" class="file-link">
-                            {% if file.endswith('.jpg') or file.endswith('.jpeg') or file.endswith('.png') or file.endswith('.gif') %}
+                            {% set filename = file.split('/')[-1] %}
+                            {% if filename.endswith('.jpg') or filename.endswith('.jpeg') or filename.endswith('.png') or filename.endswith('.gif') or filename == 'png' or filename == 'jpg' or filename == 'jpeg' or filename == 'gif' %}
                                 <img src="{{ url_for('static', filename=file) }}" alt="证明材料" class="file-thumbnail">
                             {% else %}
                                 <div class="file-icon">📄</div>
                             {% endif %}
-                            <span class="file-name">{{ file.split('/')[-1] }}</span>
+                            <span class="file-name">{{ filename }}</span>
                         </a>
                     </div>
                     {% endfor %}

@@ -24,7 +24,7 @@ jobs:
         python-version: ${{ matrix.python-version }}
     
     - name: 缓存 pip 依赖
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: ~/.cache/pip
         key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
